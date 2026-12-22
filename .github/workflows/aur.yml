@@ -1,0 +1,34 @@
+name: AUR
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'hearthsound*/**'
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - dir: hearthsound
+            pkgname: hearthsound
+          - dir: hearthsound-bin
+            pkgname: hearthsound-bin
+    steps:
+      - uses: actions/checkout@v7
+      - name: Read pkgver
+        id: pkgver
+        run: echo "version=$(sed -n 's/^pkgver=//p' ${{ matrix.dir }}/PKGBUILD)" >> "$GITHUB_OUTPUT"
+      - name: Deploy to AUR
+        uses: KSXGitHub/github-actions-deploy-aur@v4
+        with:
+          pkgname: ${{ matrix.pkgname }}
+          pkgbuild: ${{ matrix.dir }}/PKGBUILD
+          commit_username: Brendan Szymanski
+          commit_email: hello@bscubed.dev
+          ssh_private_key: ${{ secrets.AUR_SSH_PRIVATE_KEY }}
+          commit_message: "Update to ${{ steps.pkgver.outputs.version }}"
