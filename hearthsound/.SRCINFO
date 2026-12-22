@@ -14,6 +14,6 @@ pkgbase = hearthsound
 	options = !lto
 	backup = etc/hearthsound/hearthsound.toml
 	source = hearthsound-0.1.7.tar.gz::https://github.com/hearthsound/hearthsound/archive/refs/tags/v0.1.7.tar.gz
-	sha256sums = 4966963f0a5816e3a2d6b3cbdd4a7016a25406eb456b3851b094443db1d4a21a
+	sha256sums = b8198f33ba85306b5aa23b9ae23a82f67c962ce81ce804094d7bd2f034f3cb9e
 
 pkgname = hearthsound
